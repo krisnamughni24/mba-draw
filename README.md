@@ -4,7 +4,7 @@ A draw.io / Visio-style diagramming web app in a single static `index.html` — 
 
 ## Features
 - 300+ shapes in 13 libraries: General, Basic, Arrows, Flowchart, System architecture, Entity Relation, UML, BPMN 2.0, Network, Cloud & DevOps, UI mockup, Business & organisation, Mind map.
-- 145 templates, grouped by diagram type in the gallery (with search):
+- 145 templates, grouped by diagram type in the gallery (with search). Every template can be inserted with a "usage guide & example" card (when to use, how to fill it in, a worked example with dummy data, how to read the result), and framework templates include a case table with dummy data:
   - Flowcharts, processes & SOPs · Org structures & hierarchies · Matrices, quadrants & grids · Canvases, boards & dashboards · Tables & worksheets · Cycles & stages · Trees, cause-effect & decisions · Relationship & concept maps · Timelines & schedules · Funnels & pyramids · Software & data · Network & cloud · Wireframes
   - Topics cover strategy & MBA, marketing, operations, finance, HR & change, corporate/SOE governance, Indonesian government & civil service, office administration, business analytics
   - Decision making & negotiation (MK5), following the course material: descriptive/normative/prescriptive approaches, heuristics, System 1/2, six-step decision model, Kepner-Tregoe (Situation, Problem, Decision and Potential Problem Analysis), AFT vs VFT, fundamental vs means objectives, PrOACT-URL, SMART (eight stages, value tree, aggregate values), decision trees with rolling back, sensitivity tools, plus BATNA/ZOPA, Thomas-Kilmann, integrative techniques and other negotiation frameworks

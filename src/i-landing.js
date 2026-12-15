@@ -53,7 +53,7 @@ function lpEnter(act,arg){if(!lpOn())return;
  requestAnimationFrame(()=>{if(!fitted)fitted=fit()});
  if(act==='new')newDoc();
  else if(act==='gallery')setTimeout(openTemplates,60);
- else if(act==='tpl'){const t=lpTpl(arg);if(t){lpLoadPage(t.f(),t.n);toast('Template “'+t.n+'” dibuka sebagai diagram baru')}}
+ else if(act==='tpl'){const t=lpTpl(arg);if(t){lpLoadPage(guideOn()?withGuide(t,t.f()):t.f(),t.n);toast('Template “'+t.n+'” dibuka sebagai diagram baru')}}
  else if(act==='page'&&lpPage){lpLoadPage(lpPage,lpPage.title||'Diagram dari Copilot');toast('Diagram dari Copilot dibuka di editor')}
  if(act!=='new'&&act!=='gallery'&&!LS.get('mbadraw.tour2'))setTimeout(tourStart,700)}
 
