@@ -1,0 +1,235 @@
+<div id="landing" class="lpg" role="region" aria-label="Halaman depan MBA-Draw.io">
+<style>
+.lpg{position:fixed;inset:0;z-index:85;overflow-y:auto;overflow-x:hidden;background:var(--bg);color:var(--ink);scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.lpg *{min-width:0}
+.lpg a{color:inherit}
+.lpw{width:min(1180px,100% - 40px);margin:0 auto}
+.lpg h1,.lpg h2,.lpg h3{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.lpg p{margin:0}
+/* nav */
+.lpn{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.lpg.scrolled .lpn{border-bottom-color:var(--line)}
+.lpn .lpw{display:flex;align-items:center;gap:14px;height:64px}
+.lpb{display:flex;align-items:center;gap:10px;font:600 18px/1 'Space Grotesk',Inter,sans-serif;white-space:nowrap;margin-right:auto;text-decoration:none}
+.lpb svg{width:30px;height:30px;flex:none}
+.lpb .ln{stroke:var(--ink)}.lpb .lm{stroke:var(--mute)}
+.lpl{display:flex;gap:2px}
+.lpl a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mute);font-weight:500}
+.lpl a:hover{color:var(--ink);background:var(--panel2)}
+.lpi{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:none}
+.lpi:hover{border-color:var(--mute)}
+.lpi svg{width:18px;height:18px}
+.lpbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,border-color .15s}
+.lpbtn:hover{border-color:var(--mute)}
+.lpbtn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 10px 24px -12px var(--acc)}
+.lpbtn.pri:hover{transform:translateY(-1px);box-shadow:0 14px 28px -12px var(--acc)}
+.lpbtn.sm{height:38px;padding:0 14px;border-radius:9px}
+.lpbtn svg{width:18px;height:18px}
+/* hero */
+.lph{position:relative;padding:56px 0 40px;isolation:isolate}
+.lph::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%);opacity:.7}
+.lph .lpw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.lpe{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--acc);background:var(--accs);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.lpe i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.lph h1{font-size:clamp(34px,4.6vw,56px);line-height:1.06;font-weight:600}
+.lph h1 em{font-style:normal;color:var(--acc)}
+.lph .lead{font-size:clamp(16px,1.5vw,18px);line-height:1.6;color:var(--mute);margin-top:20px;max-width:540px}
+.lpcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.lpcta .lpbtn{height:50px;padding:0 24px;font-size:15px}
+.lpchk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px;color:var(--mute)}
+.lpchk span{display:inline-flex;align-items:center;gap:6px}
+.lpchk svg{width:15px;height:15px;color:var(--ok)}
+/* hero window */
+.lpwin{border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(3,20,27,.55),0 2px 0 var(--line);overflow:hidden;position:relative}
+.lpwbar{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;background:var(--rail);color:var(--railink)}
+.lpwbar i{width:10px;height:10px;border-radius:50%;background:var(--railline)}
+.lpwbar i:first-child{background:var(--acc)}
+.lpwbar b{font-weight:500;font-size:13px;margin-left:8px;color:var(--railmute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpcv{position:relative;aspect-ratio:16/10.5;background-color:var(--canvas);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+.lpcv .pv{position:absolute;inset:18px 18px 54px;transition:opacity .35s}
+.lpcv .pv.fade{opacity:0}
+.lpcv .pv svg{width:100%;height:100%;display:block}
+.lptabs{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.lptabs button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500}
+.lptabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lpfl{position:absolute;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:500;box-shadow:var(--sh);white-space:nowrap}
+.lpfl svg{width:16px;height:16px;flex:none}
+.lpfl.a{top:62px;right:-14px;color:var(--ok)}
+.lpfl.b{bottom:66px;left:-16px;color:var(--acc)}
+.lpfl span{color:var(--ink)}
+.lphv{position:relative}
+/* stats */
+.lps{padding:18px 0 8px}
+.lps .lpw{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lps div div{background:var(--panel);padding:22px 24px}
+.lps b{display:block;font:600 32px/1 'Space Grotesk',Inter,sans-serif}
+.lps span{display:block;color:var(--mute);font-size:13.5px;margin-top:8px}
+/* sections */
+.lpsec{padding:88px 0 0}
+.lphd{max-width:680px;margin-bottom:36px}
+.lphd small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.lphd h2{font-size:clamp(26px,3vw,38px);line-height:1.15;font-weight:600}
+.lphd p{color:var(--mute);font-size:16px;line-height:1.6;margin-top:14px}
+.lpf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lpf article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+.lpf article:hover{border-color:var(--mute);transform:translateY(-2px)}
+.lpf .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--accs);color:var(--acc);margin-bottom:18px}
+.lpf .ico svg{width:21px;height:21px}
+.lpf h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.lpf p{color:var(--mute);line-height:1.6;font-size:14.5px}
+.lpf code{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);border:1px solid var(--line);padding:2px 5px;border-radius:5px;color:var(--ink)}
+/* steps */
+.lpst{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.lpst div{position:relative;padding:26px 24px 24px;border-top:2px solid var(--ink)}
+.lpst div::before{counter-increment:s;content:"0" counter(s);font:600 14px/1 'Space Grotesk',Inter,sans-serif;color:var(--acc);display:block;margin-bottom:14px}
+.lpst h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.lpst p{color:var(--mute);line-height:1.6}
+/* templates */
+.lptc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.lptc button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:7px 14px;font-weight:500;font-size:13.5px}
+.lptc button:hover{color:var(--ink)}
+.lptc button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lptc span{opacity:.65;margin-left:4px;font-size:12px}
+.lptg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lpt{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 10px 14px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.lpt:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:var(--sh)}
+.lpt .pv{aspect-ratio:4/3;border-radius:9px;background:var(--canvas);border:1px solid var(--line);padding:8px;margin-bottom:12px;overflow:hidden}
+.lpt .pv svg{width:100%;height:100%;display:block}
+.lpt b{font-weight:600;padding:0 4px}
+.lpt span{color:var(--mute);font-size:13px;line-height:1.45;padding:3px 4px 0}
+.lpmore{display:flex;justify-content:center;margin-top:22px}
+/* copilot demo */
+.lpco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.lpco .side{display:flex;flex-direction:column;gap:10px;padding:8px}
+.lpchips{display:flex;flex-wrap:wrap;gap:6px}
+.lpchips button{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--mute)}
+.lpchips button.on{border-color:var(--acc);color:var(--acc);background:var(--accs)}
+.lpco textarea{flex:1;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--canvas);padding:12px 14px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.lpco textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.lpco .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lpco .note{font-size:12.5px;color:var(--mute)}
+.lpout{position:relative;border-radius:14px;border:1px solid var(--line);background-color:var(--canvas);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px;min-height:360px;display:flex;flex-direction:column}
+.lpout .pv{flex:none;height:clamp(300px,40vw,430px);padding:18px;display:flex}
+.lpout .pv svg{width:100%;height:100%;display:block}
+.lpout .cap{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 14px 14px;font-size:13px;color:var(--mute)}
+.lpout .cap b{color:var(--ink);font-weight:600}
+.lpout .empty{margin:auto;color:var(--mute);text-align:center;padding:30px;font-size:14px;line-height:1.6}
+/* faq */
+.lpq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px}
+.lpq details{border-bottom:1px solid var(--line)}
+.lpq details:first-child{border-top:1px solid var(--line)}
+.lpq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 4px;font-weight:600;font-size:16px}
+.lpq summary::-webkit-details-marker{display:none}
+.lpq summary::after{content:"+";font:400 22px/1 Inter,sans-serif;color:var(--mute);transition:transform .2s}
+.lpq details[open] summary::after{transform:rotate(45deg)}
+.lpq details p{padding:0 4px 20px;color:var(--mute);line-height:1.65}
+/* final cta */
+.lpend{margin:96px 0 0;background:var(--rail);color:var(--railink);position:relative;overflow:hidden}
+.lpend::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--railline) 1px,transparent 1px),linear-gradient(90deg,var(--railline) 1px,transparent 1px);background-size:24px 24px;opacity:.35;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.lpend .lpw{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:64px 0}
+.lpend h2{font-size:clamp(26px,3vw,38px);font-weight:600;max-width:640px;line-height:1.15}
+.lpend p{color:var(--railmute);margin-top:12px;font-size:16px}
+.lpft{background:var(--rail);color:var(--railmute);border-top:1px solid var(--railline);font-size:13px}
+.lpft .lpw{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0}
+/* responsive */
+@media (max-width:1020px){.lph .lpw{grid-template-columns:1fr;gap:40px}.lph .lead{max-width:none}.lpf,.lptg{grid-template-columns:repeat(2,1fr)}.lpco{grid-template-columns:1fr}.lpq{grid-template-columns:1fr;gap:16px}.lpfl.a{right:10px}.lpfl.b{left:10px}}
+@media (max-width:760px){.lpl{display:none}.lps .lpw{grid-template-columns:repeat(2,1fr)}.lpst{grid-template-columns:1fr}.lpsec{padding-top:64px}.lph{padding-top:32px}}
+@media (max-width:520px){.lpw{width:calc(100% - 28px)}.lpf,.lptg{grid-template-columns:1fr}.lpn .lpbtn span{display:none}.lpn .lpbtn{width:40px;padding:0}.lpcta .lpbtn{flex:1 1 100%}.lpfl{display:none}.lps b{font-size:26px}.lps div div{padding:18px}.lpb{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.lpg{scroll-behavior:auto}}
+</style>
+
+<header class="lpn"><div class="lpw">
+ <a class="lpb" href="#top" data-lpgo="top" aria-label="MBA-Draw.io, ke atas"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="3" width="11" height="9" rx="2.5" fill="#ff2e7e"/><rect class="ln" x="15" y="16" width="11" height="9" rx="2.5" fill="none" stroke-width="2"/><path class="ln" d="M7.5 12v8.5H15" fill="none" stroke-width="2"/><circle class="lm" cx="20.5" cy="7.5" r="3.5" fill="none" stroke-width="2"/></svg>MBA-Draw.io</a>
+ <nav class="lpl" aria-label="Navigasi halaman depan"><a href="#lpFitur" data-lpgo="lpFitur">Fitur</a><a href="#lpTpl" data-lpgo="lpTpl">Template</a><a href="#lpCop" data-lpgo="lpCop">Copilot</a><a href="#lpFaq" data-lpgo="lpFaq">FAQ</a></nav>
+ <button class="lpi" id="lpTheme" type="button" data-ic="monitor" aria-label="Ganti tema"></button>
+ <button class="lpbtn pri sm" type="button" data-lpact="open" data-ic="edit"><span>Buka editor</span></button>
+</div></header>
+
+<section class="lph" id="lpTop"><div class="lpw">
+ <div>
+  <p class="lpe"><i></i>Editor diagram di browser · gratis</p>
+  <h1>Dari ide di kepala menjadi <em>diagram yang rapi</em>.</h1>
+  <p class="lead">MBA-Draw.io adalah editor diagram ala draw.io dan Visio: ratusan bentuk, puluhan template, validasi otomatis, dan Copilot yang menyusun diagram dari teks. Langsung di browser, tanpa instalasi.</p>
+  <div class="lpcta">
+   <button class="lpbtn pri" id="lpStart" type="button" data-lpact="open" data-ic="edit"><span id="lpStartT">Mulai menggambar</span></button>
+   <button class="lpbtn" id="lpNew" type="button" data-lpact="new" data-ic="plus" hidden><span>Diagram baru</span></button>
+   <a class="lpbtn" href="#lpTpl" data-lpgo="lpTpl" data-ic="tpl"><span>Lihat template</span></a>
+  </div>
+  <div class="lpchk"><span data-ic="check">Tanpa daftar akun</span><span data-ic="check">Tersimpan otomatis</span><span data-ic="check">Bisa dipakai di HP dan tablet</span></div>
+ </div>
+ <div class="lphv">
+  <div class="lpwin">
+   <div class="lpwbar"><i></i><i></i><i></i><b id="lpHeroCap">Diagram</b></div>
+   <div class="lpcv"><div class="pv" id="lpHeroPv"></div><div class="lptabs" id="lpHeroTabs" role="tablist" aria-label="Contoh diagram"></div></div>
+  </div>
+  <div class="lpfl a" data-ic="check"><span>Validasi berjalan otomatis</span></div>
+  <div class="lpfl b" data-ic="spark"><span>Copilot menyusun dari teks</span></div>
+ </div>
+</div></section>
+
+<section class="lps" aria-label="Ringkasan"><div class="lpw">
+ <div><b id="lpS1">300+</b><span>bentuk siap pakai</span></div>
+ <div><b id="lpS2">13</b><span>pustaka bentuk</span></div>
+ <div><b id="lpS3">39</b><span>template diagram</span></div>
+ <div><b>10</b><span>format ekspor</span></div>
+</div></section>
+
+<section class="lpsec" id="lpFitur"><div class="lpw">
+ <div class="lphd"><small>Fitur</small><h2>Semua yang Anda harapkan dari draw.io, ditambah asisten yang memeriksa pekerjaan Anda.</h2></div>
+ <div class="lpf">
+  <article><div class="ico" data-ic="shapes"></div><h3 id="lpF1">Ratusan bentuk</h3><p>Umum, flowchart, UML, BPMN, ERD, jaringan, cloud, mockup UI, bisnis, hingga mind map. Cari bentuk cukup dengan kata kunci seperti “server” atau “tabel”.</p></article>
+  <article><div class="ico" data-ic="conn"></div><h3>Konektor yang ikut bergerak</h3><p>Tarik panah dari satu bentuk ke bentuk lain. Jalur siku, lurus, atau lengkung tetap menempel saat bentuk dipindahkan.</p></article>
+  <article><div class="ico" data-ic="check"></div><h3>Validasi otomatis</h3><p>Diagram diperiksa setiap kali berubah: elemen yang terlepas, lane kosong, relasi N:M tanpa tabel penghubung, dan lainnya. Sebagian temuan bisa diperbaiki sekali klik.</p></article>
+  <article><div class="ico" data-ic="spark"></div><h3>Copilot Lokal</h3><p>Tulis <code>Web -&gt; API -&gt; Database</code> atau daftar langkah bernomor, lalu Copilot menyusunnya menjadi flowchart, ERD, sequence, bagan organisasi, atau mind map.</p></article>
+  <article><div class="ico" data-ic="export"></div><h3>Ekspor ke mana saja</h3><p>PNG, SVG, PDF, draw.io, JSON, Mermaid, SQL, OpenAPI, Markdown, atau satu paket ZIP. File <code>.drawio</code> juga bisa diimpor.</p></article>
+  <article><div class="ico" data-ic="moon"></div><h3>Nyaman di layar apa pun</h3><p>Tema terang dan gelap, pintasan keyboard lengkap, serta gerakan sentuh untuk HP dan tablet: cubit untuk zoom, tahan untuk membuka menu.</p></article>
+ </div>
+</div></section>
+
+<section class="lpsec"><div class="lpw">
+ <div class="lphd"><small>Cara kerja</small><h2>Tiga langkah dari kanvas kosong sampai siap dibagikan.</h2></div>
+ <div class="lpst">
+  <div><h3>Pilih titik awal</h3><p>Mulai dari template yang paling mirip, kanvas kosong, atau minta Copilot menyusun draf dari deskripsi Anda.</p></div>
+  <div><h3>Susun dan hubungkan</h3><p>Seret bentuk, tarik konektor, lalu rapikan dengan perataan, distribusi, dan tata letak otomatis.</p></div>
+  <div><h3>Periksa dan bagikan</h3><p>Tinjau temuan validasi, simpan versi, lalu ekspor ke format yang dibutuhkan tim Anda.</p></div>
+ </div>
+</div></section>
+
+<section class="lpsec" id="lpTpl"><div class="lpw">
+ <div class="lphd"><small>Template</small><h2>Tidak perlu mulai dari nol.</h2><p>Klik salah satu template untuk membukanya sebagai diagram baru. Semua bentuk dan teksnya bisa diubah.</p></div>
+ <div class="lptc" id="lpTc" role="tablist" aria-label="Kategori template"></div>
+ <div class="lptg" id="lpTg"></div>
+ <div class="lpmore"><button class="lpbtn" type="button" data-lpact="gallery" data-ic="tpl"><span id="lpAllT">Lihat semua template</span></button></div>
+</div></section>
+
+<section class="lpsec" id="lpCop"><div class="lpw">
+ <div class="lphd"><small>Copilot</small><h2>Ketik strukturnya, Copilot yang menggambar.</h2><p>Coba langsung di sini. Pilih contoh atau tulis sendiri; diagram di sebelah kanan disusun oleh Copilot Lokal yang sama dengan yang ada di editor, tanpa koneksi ke layanan AI.</p></div>
+ <div class="lpco">
+  <div class="side">
+   <div class="lpchips" id="lpChips"></div>
+   <label class="note" for="lpQ">Deskripsi diagram</label>
+   <textarea id="lpQ" spellcheck="false"></textarea>
+   <div class="row"><button class="lpbtn pri sm" type="button" id="lpGen" data-ic="spark"><span>Susun diagram</span></button><span class="note">Format: langkah bernomor, <code>A -&gt; B</code>, <code>Tabel(kolom)</code>, atau daftar berindentasi.</span></div>
+  </div>
+  <div class="lpout"><div class="pv" id="lpOut"></div><div class="cap"><span id="lpOutCap">Hasil</span><button class="lpbtn sm" type="button" id="lpUse" data-ic="edit" disabled><span>Buka di editor</span></button></div></div>
+ </div>
+</div></section>
+
+<section class="lpsec" id="lpFaq"><div class="lpw lpq">
+ <div class="lphd"><small>FAQ</small><h2>Pertanyaan yang sering muncul.</h2></div>
+ <div>
+  <details><summary>Apakah MBA-Draw.io gratis?</summary><p>Ya. Buka halaman ini dan langsung menggambar, tanpa daftar akun dan tanpa instalasi.</p></details>
+  <details><summary>Di mana diagram saya disimpan?</summary><p>Diagram tersimpan otomatis di browser yang Anda pakai. Untuk memindahkannya ke perangkat lain atau membuat cadangan, ekspor ke JSON atau draw.io lalu impor kembali.</p></details>
+  <details><summary>Bisakah membuka file dari draw.io?</summary><p>Bisa. Gunakan Berkas → Impor untuk membuka file <code>.drawio</code> atau <code>.xml</code>; hasil kerja juga bisa diekspor kembali ke format draw.io.</p></details>
+  <details><summary>Apakah Copilot memakai AI atau mengirim data saya keluar?</summary><p>Copilot Lokal berjalan sepenuhnya di browser memakai pengurai teks dan kamus template, jadi deskripsi Anda tidak dikirim ke mana pun. Saat aplikasi dijalankan di lingkungan yang menyediakan Claude, Copilot otomatis memakai Claude untuk hasil yang lebih bebas.</p></details>
+  <details><summary>Apakah bisa dipakai di HP?</summary><p>Bisa. Panel menyesuaikan layar kecil, kanvas mendukung cubit untuk zoom, dan menekan lama pada bentuk membuka menu konteks.</p></details>
+ </div>
+</div></section>
+
+<section class="lpend"><div class="lpw">
+ <div><h2>Diagram berikutnya bisa selesai sebelum kopi Anda dingin.</h2><p>Buka editor dan mulai dari template, kanvas kosong, atau Copilot.</p></div>
+ <button class="lpbtn pri" type="button" data-lpact="open" data-ic="edit"><span>Mulai menggambar</span></button>
+</div></section>
+<footer class="lpft"><div class="lpw"><span>MBA-Draw.io · Dikembangkan oleh 008 - Krisna Mughni, Full-cycle Developer.</span><span>Diagram tersimpan di browser Anda.</span></div></footer>
+</div>
+<script>if(location.hash==='#app')document.getElementById('landing').hidden=true</script>

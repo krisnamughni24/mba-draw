@@ -23,7 +23,7 @@ function confirmBox(title,text,ok='Hapus'){return new Promise(res=>{const b=moda
 const THEMES={system:['monitor','Ikuti sistem'],light:['sun','Terang'],dark:['moon','Gelap']};
 function setTheme(t,quiet){uiTheme=THEMES[t]?t:'system';LS.set('mbadraw.theme',uiTheme);const r=document.documentElement;if(uiTheme==='system'){r.removeAttribute('data-ui');r.style.removeProperty('color-scheme')}else{r.setAttribute('data-ui',uiTheme);r.style.setProperty('color-scheme',uiTheme,'important')}
  const b=$('#btnTheme');setIcon(b,THEMES[uiTheme][0]);b.title='Tema: '+THEMES[uiTheme][1].toLowerCase();b.setAttribute('aria-label','Tema tampilan: '+THEMES[uiTheme][1]);
- TILEC.clear();if(D){renderScene();renderOverlay();renderLib();if(!sel.size)renderInspector()}if(!quiet)toast('Tema: '+THEMES[uiTheme][1])}
+ TILEC.clear();if(D){renderScene();renderOverlay();renderLib();if(!sel.size)renderInspector()}lpRender();if(!quiet)toast('Tema: '+THEMES[uiTheme][1])}
 $('#btnTheme').addEventListener('click',e=>{if(menuOwner==='theme'){hideMenu();return}const r=e.currentTarget.getBoundingClientRect();showMenu([{mh:'Tema tampilan'},...Object.entries(THEMES).map(([k,[i,t]])=>({t,ic:i,c:uiTheme===k,f:()=>setTheme(k)}))],r.right-230,r.bottom+6,'theme')});
 
 /* ---------- panels ---------- */

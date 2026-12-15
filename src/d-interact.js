@@ -271,6 +271,7 @@ stage.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0
 let pasteFB=0;
 const btnFocus=ae=>!!(ae&&ae.matches&&ae.matches('button')&&!ae.closest('#modal,#menu,#tour,.find,#cop,#lib'));
 window.addEventListener('keydown',e=>{const tg=e.target,typing=tg.closest&&tg.closest('input,textarea,select,[contenteditable]');
+ if(lpOn())return;
  if(e.key==='Escape'&&drag&&drag.type!=='pan'){e.preventDefault();cancelDrag();return}
  if(!$('#tour').hidden){if(e.key==='Escape'){tourEnd();e.preventDefault()}else if(e.key==='ArrowRight'||(e.key==='Enter'&&!typing)){e.preventDefault();tourStep(1)}else if(e.key==='ArrowLeft'){e.preventDefault();tourStep(-1)}return}
  if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return}

@@ -257,5 +257,5 @@ async function initCaps(){const C=window.claude;let db=null,user=null;
  if(C&&typeof C.use==='function'){const g=n=>C.use(n).catch(()=>null);[db,user,DL,sample]=await Promise.all([g('db'),g('user'),g('downloads'),g('sample')])}
  copStatus();let id=null;if(db&&user){try{id=await user.id()}catch(e){id=null}}if(db&&id){Store.mode='cloud';Store.db=db;Store.uid=id}
  capsReady=true;setSt(dirty?'Belum tersimpan':Store.mode==='cloud'?'Tersimpan otomatis ke akun Anda':'Tersimpan otomatis di browser ini');
- try{const L=await withTimeout(Store.list(),10000);MY=L;if(L.length&&!touched){const last=LS.get('mbadraw.last'),pick=L.find(x=>x.id===last)||L[0];await openDoc(pick.id)}}
+ try{const L=await withTimeout(Store.list(),10000);MY=L;if(L.length&&!touched){const last=LS.get('mbadraw.last'),pick=L.find(x=>x.id===last)||L[0];await openDoc(pick.id)}lpCont()}
  catch(e){if(Store.mode==='cloud'){Store.mode='local';setSt('Penyimpanan akun tidak terjangkau — memakai browser ini')}}if(dirty)flushSave()}

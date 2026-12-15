@@ -25,7 +25,7 @@ function tourShow(d){while(ti>=0&&ti<TOUR.length&&!visEl($(TOUR[ti][0])))ti+=d<0
 $('#tSkip').addEventListener('click',tourEnd);$('#tNext').addEventListener('click',()=>tourStep(1));$('#tPrev').addEventListener('click',()=>tourStep(-1));
 
 /* ---------- observers ---------- */
-const reTheme=()=>{TILEC.clear();if(!D)return;renderScene();renderOverlay();renderLib();if(!sel.size)renderInspector()};
+const reTheme=()=>{TILEC.clear();lpRender();if(!D)return;renderScene();renderOverlay();renderLib();if(!sel.size)renderInspector()};
 mq.addEventListener('change',()=>{if(uiTheme==='system')reTheme()});
 new MutationObserver(()=>{if(uiTheme==='system')reTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 new ResizeObserver(()=>{if(!fitted&&D)fitted=fit();else if(editing)positionEditor();renderMini()}).observe(stage);
@@ -40,4 +40,4 @@ if(LS.get('mbadraw.libview')==='list'){$('#libView').classList.add('on');$('#lib
 if(narrow()){for(const b of[$('#tgLib'),$('#tgFmt')]){b.classList.remove('on');b.setAttribute('aria-pressed','false')}}
 D=normDoc(sampleDoc());cur=0;sel=new Set();
 if(innerHeight<820||innerWidth<700)bpOpen=false;setBp('val',bpOpen);renderLib();setCM('gen');setRT('fmt');renderAll();validateNow();requestAnimationFrame(()=>{fitted=fit()});
-setSt('Contoh, belum disimpan');initCaps();if(!LS.get('mbadraw.tour2'))setTimeout(tourStart,900);
+setSt('Contoh, belum disimpan');initCaps();if(location.hash==='#app'){LP.hidden=true;if(!LS.get('mbadraw.tour2'))setTimeout(tourStart,900)}else lpShow(false);
