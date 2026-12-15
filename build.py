@@ -3,7 +3,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 ORDER = ['a-core.js', 'b-shapes.js', 'c-stencils.js', 'd-interact.js', 'e-panels.js', 'e2-format.js',
-         'f-logic.js', 'g-io.js', 'h-templates.js', 'h2-kb.js', 'h3-mba.js', 'i-landing.js', 'z-boot.js']
+         'f-logic.js', 'g-io.js', 'h-templates.js', 'h2-kb.js', 'h3-mba.js', 'h4-mk5.js', 'i-landing.js', 'z-boot.js']
 head = open(os.path.join(SRC, 'head.html'), encoding='utf-8').read().rstrip()
 # landing page markup goes right before the hidden file inputs
 MARK = '<input type="file" id="fileIn"'

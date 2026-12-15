@@ -30,7 +30,7 @@ function mTab(title,sub,cw,rows,o={}){const b=TB(),W=cw.reduce((a,c)=>a+c,0);let
 
 /* chevron stages with a description under each */
 function mChev(title,sub,S,o={}){const b=TB(),per=o.per||S.length,W=o.w||190,y0=mHead(b,900,title,sub);
- S.forEach(([l,d],i)=>{const r=Math.floor(i/per),c=i%per,x=40+c*W,y=y0+r*(o.rh||250);b.n('c'+i,'o_step',x,y,mNL(l),{w:W,h:o.ch||66,st:cs(o.colour?o.colour(i):MPAL[i%MPAL.length],{b:1,fs:13})});if(d)b.t('d'+i,x+12,y+(o.ch||66)+12,W-30,o.dh||150,mNL(d),{fs:12.5})});return b}
+ S.forEach(([l,d],i)=>{const r=Math.floor(i/per),c=i%per,x=40+c*W,y=y0+r*(o.rh||250);b.n('c'+i,'o_step',x,y,mNL(l),{w:W,h:o.ch||66,st:cs(o.colour?o.colour(i):MPAL[i%MPAL.length],{b:1,fs:o.fs||13})});if(d)b.t('d'+i,x+12,y+(o.ch||66)+12,W-30,o.dh||150,mNL(d),{fs:12.5})});return b}
 
 /* stages placed on a circle and linked in order */
 function mCycle(title,sub,S,centre,o={}){const b=TB(),n=S.length,R=o.r||230,W=o.w||180,H=o.h||74,rx=R+(n>6?150:20),ry=R+(n>6?40:0),y0=mHead(b,900,title,sub),cx=40+W/2+rx,cy=y0+H/2+ry+10;
