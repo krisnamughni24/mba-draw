@@ -14,7 +14,7 @@ function pageThumb(p,pad=24){let s='';const sNM=NM;try{EXP=true;NM=new Map(p.nod
 const lpTpl=id=>TPL.find(t=>t.id===id);
 
 function lpHero(i,anim){lpHeroI=i;const t=lpTpl(LP_HERO[i][0]),pv=$('#lpHeroPv');if(!t)return;
- const put=()=>{pv.innerHTML=tplThumb(t);$('#lpHeroCap').textContent=t.n+' — MBA-Draw.io';pv.classList.remove('fade')};
+ const put=()=>{pv.innerHTML=tplThumb(t);$('#lpHeroCap').textContent=t.n+' — MBA Draw';pv.classList.remove('fade')};
  $$('#lpHeroTabs button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',String(j===i))});
  if(anim&&!lpReduce()){pv.classList.add('fade');setTimeout(put,300)}else put()}
 function lpHeroAuto(){clearInterval(lpHeroT);if(lpReduce())return;lpHeroT=setInterval(()=>{if(lpOn()&&!document.hidden)lpHero((lpHeroI+1)%LP_HERO.length,true)},5500)}

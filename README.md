@@ -1,4 +1,4 @@
-# MBA-Draw.io
+# MBA Draw
 
 A draw.io / Visio-style diagramming web app in a single static `index.html` — no build step or server required.
 

@@ -136,7 +136,7 @@ const DTYPES={architecture:'LR',flowchart:'TB',bpmn:'LR',erd:'LR',class:'TB',seq
 const PATCH_SHAPE='{"add_nodes": [{"id": "new unique id", "kind": "...", "shape": "optional", "label": "...", "props": {}, "meta": {}, "near": "existing node id or null"}], "update_nodes": [{"id": "existing node id", "label": "optional", "kind": "optional", "props": {}, "meta": {}}], "remove_nodes": ["existing node ids"], "add_edges": [{"from": "id", "to": "id", "rel": "...", "label": "..."}], "update_edges": [{"id": "existing edge id", "label": "optional", "rel": "optional"}], "remove_edges": ["existing edge ids"]}';
 function modelJSON(P){const s=JSON.stringify({nodes:P.nodes.filter(n=>n.kind!=='text'&&n.kind!=='image').map(n=>({id:n.id,kind:n.kind,...(n.shape?{shape:n.shape}:{}),label:n.label,props:n.props,meta:{owner:n.meta.owner,status:n.meta.status}})),edges:P.edges.map(e=>({id:e.id,from:e.from,to:e.to,rel:e.rel,label:e.label}))});return s.length>150000?s.slice(0,150000):s}
 const rulesJSON=F=>JSON.stringify(F.map(f=>({severity:f.sev,title:f.title,detail:f.detail,ids:f.ids})));
-function genPrompt(q){return `You are the diagram copilot inside MBA-Draw.io, a draw.io-style semantic diagram editor where every element has a type, properties and relations.
+function genPrompt(q){return `You are the diagram copilot inside MBA Draw, a draw.io-style semantic diagram editor where every element has a type, properties and relations.
 Design a complete diagram for the request at the end. First pick the most fitting diagram type.
 Reply with only a JSON object of this shape:
 {"title": string, "summary": string, "diagram": one of ${Object.keys(DTYPES).map(k=>'"'+k+'"').join(', ')}, "direction": "LR" or "TB", "nodes": [{"id": string, "kind": string, "shape": optional string, "label": string, "props": {"key": "string value"}, "meta": {"owner": string, "status": "planned" or "active", "desc": string}}], "edges": [{"from": node id, "to": node id, "rel": string, "label": string}]}
@@ -157,20 +157,20 @@ Guidance per diagram type:
 - network: kind netdev with an i_ icon shape (i_router, i_switch, i_firewall, i_server, i_desktop, i_wifi, i_printer, i_globe); rel connects; props ip where sensible.
 Rules: 5 to 24 nodes, every node connected. Write title, summary, labels, edge labels and desc in Indonesian; product, technology and code identifiers stay as they are. The summary is one or two sentences.
 Request: """${q.slice(0,4000)}"""`}
-function editPrompt(q){return `You are the diagram copilot inside MBA-Draw.io. Current diagram page (semantic model JSON):
+function editPrompt(q){return `You are the diagram copilot inside MBA Draw. Current diagram page (semantic model JSON):
 ${modelJSON(pg())}
 Rule-engine findings: ${rulesJSON(validate(pg()))}
 Instruction from the user (Indonesian): """${q.slice(0,3000)}"""
 Propose the smallest change set that fulfils the instruction. Reply with only JSON: {"summary": string, "patch": ${PATCH_SHAPE}}
 The summary is in Indonesian, one to three sentences, saying what changes and why. Reference existing elements only by ids from the model; add_edges may also reference ids of nodes you add. Allowed kinds: ${KDESC()}. Allowed rel values: ${Object.keys(RELS).join(', ')}. Optional shapes: ${AISH.join(', ')}. Keep the conventions already used on the page (ER table labels, UML class compartments, BPMN shapes). Write labels in Indonesian except technology names. Arrays you do not need may be empty.`}
-function revPrompt(q,F){return `You are a senior solution architect and diagram reviewer doing a Design Review inside MBA-Draw.io.
+function revPrompt(q,F){return `You are a senior solution architect and diagram reviewer doing a Design Review inside MBA Draw.
 Diagram page (semantic model JSON):
 ${modelJSON(pg())}
 Deterministic rule-engine findings, already verified (may be empty): ${rulesJSON(F)}
 Review focus: ${q?q.slice(0,500):'umum: kebenaran, keamanan, keandalan, skalabilitas, kejelasan'}
 Reply with only JSON: {"score": integer 0-100, "summary": string, "findings": [{"severity": "critical" or "warning" or "suggestion", "title": string, "detail": string, "nodeIds": [existing node ids]}], "patch": ${PATCH_SHAPE} or null}
 Write in Indonesian. Give 3 to 7 findings, most severe first, each concrete and tied to named elements; build on the rule findings rather than restating them. The patch fixes the most important findings with minimal changes, or is null when no structural change is needed.`}
-function expPrompt(q){return `You explain diagrams inside MBA-Draw.io. Diagram page (semantic model JSON):
+function expPrompt(q){return `You explain diagrams inside MBA Draw. Diagram page (semantic model JSON):
 ${modelJSON(pg())}
 Question: """${q.slice(0,2000)}"""
 Answer in Indonesian as plain text: no Markdown headings, bold or bullet symbols; use short paragraphs or lines numbered "1.", "2.". Refer to elements by their labels. If the question asks for a sequence diagram or Mermaid, reply with only the Mermaid code and nothing else.`}
