@@ -4,7 +4,15 @@ A draw.io / Visio-style diagramming web app in a single static `index.html` — 
 
 ## Features
 - 300+ shapes in 13 libraries: General, Basic, Arrows, Flowchart, System architecture, Entity Relation, UML, BPMN 2.0, Network, Cloud & DevOps, UI mockup, Business & organisation, Mind map.
-- 40 templates (SWOT, BMC, PESTEL, OKR, RACI, stakeholder map, logframe, org chart, SOP, ERD, UML, BPMN, cloud, wireframes, …).
+- 96 templates in 14 categories, including:
+  - Strategy & MBA: Balanced Scorecard, strategy map, value chain, BCG, GE–McKinsey, VRIO, TOWS, ERRC, McKinsey 7S, Lean Canvas, DuPont, decision tree, KPI dashboard
+  - Marketing: 7P, Value Proposition Canvas, STP, sales funnel, customer journey map, empathy map, product life cycle, perceptual map
+  - Operations & projects: SIPOC, DMAIC, value stream map, 5 Whys, procure-to-pay, order-to-cash, Gantt, WBS, project charter
+  - HR & change: Kotter, ADKAR, hire-to-retire, performance cycle, onboarding, 9-box, Kirkpatrick
+  - Corporate, SOE (BUMN) & governance: company organs (RUPS/board), SOE holding, multinational matrix, Three Lines Model, delegation of authority, GCG, ISO 31000
+  - Government & civil service (ASN): ministry and regional government structures, planning & budgeting cycle, SAKIP performance tree, public procurement, mail disposition, official travel, bureaucratic reform, ASN management
+  - Office administration: leave requests, expense reimbursement
+  - plus SWOT, BMC, PESTEL, OKR, RACI, logframe, org chart, SOP, ERD, UML, BPMN, cloud, wireframes, …
 - draw.io-like editing: menubar, Format/Data panels, connectors with anchors and bends, group/lock/rotate/flip, minimap, find, copy/paste style, auto layout, touch support (pinch, long-press menu).
 - Light / dark / system theme.
 - Validation engine and code export: PNG, SVG, PDF, .drawio, Mermaid, SQL, OpenAPI, Markdown, JSON.
@@ -15,6 +23,11 @@ A draw.io / Visio-style diagramming web app in a single static `index.html` — 
 
 ## Deploy on Vercel
 Import this repository in Vercel as a static project (Framework preset: *Other*, no build command, output directory: root). `index.html` is served as-is.
+
+## Icons and link previews
+The repository root holds `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `site.webmanifest` and `og-image.png` (1200×630). They are referenced from `src/head.html`.
+
+After attaching a custom domain, change the `og:image` meta tag in `src/head.html` to an absolute URL (for example `https://your-domain/og-image.png`) and rebuild, because some social networks ignore relative preview images.
 
 ## Development
 Source lives in `src/` (one `head.html` + ordered JS parts). After editing, rebuild:
