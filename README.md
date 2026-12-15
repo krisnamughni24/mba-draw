@@ -27,7 +27,7 @@ Import this repository in Vercel as a static project (Framework preset: *Other*,
 ## Icons and link previews
 The repository root holds `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `site.webmanifest` and `og-image.png` (1200×630). They are referenced from `src/head.html`.
 
-The site is served at https://www.mba-draw.online. `og:url`, `og:image` and the canonical link in `src/head.html` use that domain; update them if the domain changes.
+The site is served at https://mba-draw.online. `og:url`, `og:image` and the canonical link in `src/head.html` use that domain; update them if the domain changes.
 
 ## Development
 Source lives in `src/` (one `head.html` + ordered JS parts). After editing, rebuild:
